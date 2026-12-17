@@ -4,28 +4,49 @@ import java.util.Scanner;
 
 public class UnitConverter {
 
+    // Meter to Kilometer
     public static double meterToKilometer(double meter) {
         return meter / 1000;
     }
 
+    // Kilometer to Meter
     public static double kilometerToMeter(double kilometer) {
         return kilometer * 1000;
     }
 
+    // Kilogram to Gram
     public static double kilogramToGram(double kilogram) {
         return kilogram * 1000;
     }
 
+    // Gram to Kilogram
     public static double gramToKilogram(double gram) {
         return gram / 1000;
     }
 
-    // New conversion: Celsius to Fahrenheit
+    // Compatibility methods for Maven tests
+    public static double meterToKm(double meter) {
+        return meterToKilometer(meter);
+    }
+
+    public static double kmToMeter(double kilometer) {
+        return kilometerToMeter(kilometer);
+    }
+
+    public static double kgToGram(double kg) {
+        return kilogramToGram(kg);
+    }
+
+    public static double gramToKg(double gram) {
+        return gramToKilogram(gram);
+    }
+
+    // Celsius to Fahrenheit
     public static double celsiusToFahrenheit(double celsius) {
         return (celsius * 9 / 5) + 32;
     }
 
-    // New conversion: Fahrenheit to Celsius
+    // Fahrenheit to Celsius
     public static double fahrenheitToCelsius(double fahrenheit) {
         return (fahrenheit - 32) * 5 / 9;
     }
@@ -51,6 +72,7 @@ public class UnitConverter {
         double result = 0;
 
         switch (choice) {
+
             case 1:
                 result = meterToKilometer(value);
                 break;
