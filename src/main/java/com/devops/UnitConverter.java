@@ -19,6 +19,13 @@ public class UnitConverter {
     public static double gramToKilogram(double gram) {
         return gram / 1000;
     }
+    public static double kgToGram(double kg) {
+    return kilogramToGram(kg);
+}
+
+public static double gramToKg(double gram) {
+    return gramToKilogram(gram);
+}
 
     // New conversion: Celsius to Fahrenheit
     public static double celsiusToFahrenheit(double celsius) {
