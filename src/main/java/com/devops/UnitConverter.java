@@ -4,51 +4,85 @@ import java.util.Scanner;
 
 public class UnitConverter {
 
-    public static double meterToKm(double value) {
-        return value / 1000.0;
+    public static double meterToKilometer(double meter) {
+        return meter / 1000;
     }
 
-    public static double kmToMeter(double value) {
-        return value * 1000.0;
+    public static double kilometerToMeter(double kilometer) {
+        return kilometer * 1000;
     }
 
-    public static double kgToGram(double value) {
-        return value * 1000.0;
+    public static double kilogramToGram(double kilogram) {
+        return kilogram * 1000;
     }
 
-    public static double gramToKg(double value) {
-        return value / 1000.0;
+    public static double gramToKilogram(double gram) {
+        return gram / 1000;
+    }
+
+    // New conversion: Celsius to Fahrenheit
+    public static double celsiusToFahrenheit(double celsius) {
+        return (celsius * 9 / 5) + 32;
+    }
+
+    // New conversion: Fahrenheit to Celsius
+    public static double fahrenheitToCelsius(double fahrenheit) {
+        return (fahrenheit - 32) * 5 / 9;
     }
 
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-            System.out.println("===== UNIT CONVERTER =====");
-            System.out.println("1. Meter to Kilometer");
-            System.out.println("2. Kilometer to Meter");
-            System.out.println("3. Kilogram to Gram");
-            System.out.println("4. Gram to Kilogram");
-            System.out.print("Enter choice: ");
 
-            if (!sc.hasNextInt()) {
-                System.out.println("Invalid choice. Enter a number from 1 to 4.");
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("===== UNIT CONVERTER =====");
+        System.out.println("1. Meter to Kilometer");
+        System.out.println("2. Kilometer to Meter");
+        System.out.println("3. Kilogram to Gram");
+        System.out.println("4. Gram to Kilogram");
+        System.out.println("5. Celsius to Fahrenheit");
+        System.out.println("6. Fahrenheit to Celsius");
+
+        System.out.print("Enter your choice: ");
+        int choice = scanner.nextInt();
+
+        System.out.print("Enter value: ");
+        double value = scanner.nextDouble();
+
+        double result = 0;
+
+        switch (choice) {
+            case 1:
+                result = meterToKilometer(value);
+                break;
+
+            case 2:
+                result = kilometerToMeter(value);
+                break;
+
+            case 3:
+                result = kilogramToGram(value);
+                break;
+
+            case 4:
+                result = gramToKilogram(value);
+                break;
+
+            case 5:
+                result = celsiusToFahrenheit(value);
+                break;
+
+            case 6:
+                result = fahrenheitToCelsius(value);
+                break;
+
+            default:
+                System.out.println("Invalid choice!");
+                scanner.close();
                 return;
-            }
-            int choice = sc.nextInt();
-
-            System.out.print("Enter value: ");
-            if (!sc.hasNextDouble()) {
-                System.out.println("Invalid value. Enter a number.");
-                return;
-            }
-            double value = sc.nextDouble();
-
-            switch (choice) {
-                case 1 -> System.out.println("Result: " + meterToKm(value) + " km");
-                case 2 -> System.out.println("Result: " + kmToMeter(value) + " m");
-                case 3 -> System.out.println("Result: " + kgToGram(value) + " g");
-                case 4 -> System.out.println("Result: " + gramToKg(value) + " kg");
-                default -> System.out.println("Invalid choice");
-            }
         }
+
+        System.out.println("Converted result: " + result);
+
+        scanner.close();
     }
 }
