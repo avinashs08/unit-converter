@@ -46,3 +46,4 @@ Add repository Actions secrets:
 
 The workflow runs Maven tests and pushes `latest` plus the GitHub run-number tag to Docker Hub.
 
+thats all!!
